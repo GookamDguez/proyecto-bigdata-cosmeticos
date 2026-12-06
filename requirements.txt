@@ -12,3 +12,11 @@ kagglehub==1.0.3
 # Para abrir y ejecutar notebooks/02_preparacion.ipynb
 notebook==7.6.5
 ipykernel==7.4.0
+#
+# Fases 3 y 4: modelado, evaluación y prototipo
+pyarrow==26.0.1      # conversión de Polars a pandas para scikit-learn
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
+joblib==1.6.0
+streamlit==1.68.0    # prototipo app/app_conversion.py

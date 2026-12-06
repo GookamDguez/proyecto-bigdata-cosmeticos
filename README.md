@@ -3,7 +3,7 @@
 ## Universidad del Salvador
  - Asignatura: Big Data
  - Docente: PhD. Alexander Ramírez Camargo
- - Metodología: CRISP-DM adaptada en cuatro fases (entrega actual: fases 1 y 2).
+ - Metodología: CRISP-DM adaptada en cuatro fases (entrega final: fases 1 a 4).
 
 **Equipo:** 
 - Domínguez Hernández, Gabriela Marisol | dh25008
@@ -34,8 +34,11 @@ data/                 datos (no se suben; ver data/README.md)
   interim/sample/       muestra del 5 % de usuarios
   interim/limpio/       eventos estandarizados, por mes
   processed/<fuente>/   dataset preparado: eventos.parquet y productos.parquet
-src/                  scripts del proceso, numerados en orden de ejecución
-notebooks/            02_preparacion.ipynb: explica y ejecuta la fase 2
+src/                  scripts del proceso, numerados en orden de ejecución, y prediccion.py
+exploracion/          exploración, diagnóstico, tablas analíticas (06) y perfil exploratorio (07)
+notebooks/            02_preparacion.ipynb (fase 2) y 03_modelado_evaluacion.ipynb (fases 3 y 4)
+modelos/              modelos entrenados y metadatos (los genera el notebook 03)
+app/                  prototipo de consulta en Streamlit
 docs/                 matriz de fuentes, licencia y sesgos, reglas de preparación
 reports/tablas/       resultados y verificaciones que generan los scripts
 reports/figures/      gráficos
@@ -90,6 +93,23 @@ Todo cambio al código se prueba así primero.
 `notebooks/02_preparacion.ipynb` explica cada paso de la fase 2 y lo ejecuta mostrando
 sus verificaciones. Por defecto usa la muestra; para el dataset final se cambia
 `FUENTE = "completo"`. Se abre con VS Code o con `python -m notebook`.
+
+### Fases 3 y 4: modelado, evaluación y prototipo
+
+Requieren las tablas `sesiones.parquet`, `usuarios.parquet` y `productos.parquet` en
+`data/processed/completo/` (se generan con `python exploracion/06_tablas_analiticas.py --fuente completo`
+después del proceso de la fase 2, o se descargan de Google Drive).
+
+```bash
+python -m notebook notebooks/03_modelado_evaluacion.ipynb   # ejecutar todas las celdas
+streamlit run app/app_conversion.py                          # prototipo
+```
+
+El notebook verifica las tablas, entrena y compara los modelos de clasificación (línea base,
+regresión logística, árbol, Random Forest y gradient boosting), segmenta a los compradores con
+K-means, evalúa todo con febrero de 2020, guarda tablas en `reports/tablas/08_*.csv` y
+`09_*.csv`, gráficos en `reports/figures/fig_08_*.png` y `fig_09_*.png`, y los modelos en
+`modelos/`. Con los datos completos tarda unos 5 minutos.
 
 ## Dataset preparado
 

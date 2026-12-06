@@ -1,0 +1,108 @@
+{
+  "creado": "2026-12-05T03:11:05+00:00",
+  "fuente": "completo",
+  "versiones": {
+    "python": "3.13.18",
+    "polars": "2.1.0",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0"
+  },
+  "semilla": 42,
+  "clasificacion": {
+    "modelo": "Gradient Boosting",
+    "parametros": {
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "max_iter": 300,
+      "l2_regularization": 1.0
+    },
+    "predictores": [
+      "vistas_antes_carrito",
+      "productos_vistos_antes_carrito",
+      "precio_medio_vistas_antes_carrito",
+      "precio_primer_carrito",
+      "seg_hasta_primer_carrito",
+      "sesiones_previas_usuario",
+      "compras_previas_usuario",
+      "dias_desde_sesion_previa",
+      "tasa_compra_previa",
+      "marca_desconocida_primer_carrito",
+      "sin_vistas_previas",
+      "primera_sesion",
+      "hora_primer_carrito",
+      "dia_semana_primer_carrito",
+      "categoria_primer_carrito"
+    ],
+    "entrenamiento": "sesiones con carrito de noviembre y diciembre de 2019",
+    "umbral": 0.15351658085930178,
+    "cortes_prioridad": {
+      "alta": 0.17988126562956225,
+      "media": 0.1268638422708489
+    },
+    "metricas_validacion": {
+      "roc_auc": 0.6559740739392766,
+      "pr_auc": 0.23820305632620375,
+      "precision": 0.2058489891691141,
+      "recall": 0.5139675642119966,
+      "f1": 0.2939629633739057
+    },
+    "metricas_prueba": {
+      "roc_auc": 0.6699248276523349,
+      "pr_auc": 0.23601305356590463,
+      "precision": 0.19875786522348646,
+      "recall": 0.5331904845198531,
+      "f1": 0.28957180516303704,
+      "brier": 0.10340610736229597
+    },
+    "tasa_compra_prueba": 0.12369773354248932,
+    "categorias_frecuentes": [
+      "1487580005092295511",
+      "1602943681873052386",
+      "1487580007675986893",
+      "1487580006317032337",
+      "1487580005595612013",
+      "1487580005268456287",
+      "1487580008246412266",
+      "1487580005671109489",
+      "1487580013841613016",
+      "1487580009286598681",
+      "1487580009445982239",
+      "1487580005754995573",
+      "1487580006300255120",
+      "1487580008145748965",
+      "1487580013950664926",
+      "1487580008263189483",
+      "1487580010100293687",
+      "1487580005553668971",
+      "1487580005713052531",
+      "1487580005134238553",
+      "1487580013522845895",
+      "1783999063314661546",
+      "1487580005511725929",
+      "1487580011585077370",
+      "1487580004916134735"
+    ]
+  },
+  "segmentacion": {
+    "k": 4,
+    "nombres": {
+      "1": "Frecuentes de alto valor",
+      "2": "Exploradores indecisos",
+      "3": "Recientes de una compra",
+      "0": "Ocasionales inactivos"
+    },
+    "variables": [
+      "recencia_dias",
+      "log_frecuencia",
+      "log_monto",
+      "log_sesiones",
+      "tasa_retiro"
+    ],
+    "ari_medio_estabilidad": 0.9928592034823025,
+    "fecha_referencia_recencia": "2020-03-01"
+  }
+}

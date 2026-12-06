@@ -1,0 +1,14 @@
+variable,coeficiente
+sesiones_previas_usuario,-0.5876444184558456
+primera_sesion,-0.5339160652898614
+compras_previas_usuario,0.3104357709926225
+sin_vistas_previas,0.2824045448816275
+vistas_antes_carrito,0.2300148065480692
+categoria_primer_carrito,0.19322466518297135
+productos_vistos_antes_carrito,-0.13344458011867927
+tasa_compra_previa,0.10327484098675709
+seg_hasta_primer_carrito,0.10087128275688433
+dias_desde_sesion_previa,-0.08937634857071806
+precio_primer_carrito,0.046880005028208674
+precio_medio_vistas_antes_carrito,0.026756504778121522
+marca_desconocida_primer_carrito,0.002495254951305175

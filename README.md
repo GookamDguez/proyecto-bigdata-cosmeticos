@@ -1,6 +1,6 @@
 # Proyecto de Big Data: comportamiento de compra en una tienda de cosméticos en línea
 
-## Universidad del Salvador
+## Universidad de El Salvador
  - Asignatura: Big Data
  - Docente: PhD. Alexander Ramírez Camargo
  - Metodología: CRISP-DM adaptada en cuatro fases (entrega final: fases 1 a 4).
